@@ -8,6 +8,7 @@ Canadian (Ontario) payroll for Frappe HR v16, using the CRA T4127 Option 1 formu
 - Employee fields: province, contract vacation rate, CPP/EI exemption, TD1 claims, additional tax.
 - Salary Component field: **Canada Statutory Type**.
 - Salary Slip calculation: CPP, CPP2, EI, income tax, employer contributions, vacation pay, public holiday pay.
+- **Canada Pay Calendar** - pay periods of a year; a draft Payroll Entry is created on each pay run date.
 - Print format **CA Pay Stub** and report **CA PD7A Summary**.
 
 Everything else is stock: Salary Component, Salary Structure, Salary Structure Assignment, Payroll Entry,
@@ -37,8 +38,20 @@ bench --site <site> execute canada_compliance.setup.company.setup_company --kwar
 
 Accrued vacation: use a Vacation Pay component marked *Accrual Component* instead of `CA Vacation Pay`.
 
+## Pay calendar
+Create a **Canada Pay Calendar** per company, year and frequency, with one row per pay period: start, end, pay run
+date and pay date (forms deadline and bank transmit date are optional notes). Use Data Import to load rows in bulk.
+
+- A daily job creates **draft** Payroll Entries from the pay run date up to the pay date; nothing is submitted.
+- Hourly (timesheet) and salaried employees get separate entries. Employees come from submitted salary structure
+  assignments whose payroll payable account matches the calendar.
+- Every hourly employee with a matching assignment is listed, with or without timesheets: remove those not paid.
+- Employees whose Canada Opening Balance already includes that pay date are left out.
+- The job handles a period once. After deleting or cancelling a draft, use **Create Due Payroll Entries**.
+- The scheduler must be enabled on the site.
+
 ## Each pay
-Submit timesheets, create a **Payroll Entry** with posting date = payment date, review, submit.
+Submit timesheets, open the draft **Payroll Entry** (or create one with posting date = payment date), review, submit.
 Employer contribution journal entries are posted only through Payroll Entry. Submit slips in pay-date order.
 Use **Additional Salary** for overtime premium, other pay, or a manual holiday pay amount (leave
 *Overwrite Salary Structure Amount* unticked).

@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-27 01:11:28.099785",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "start_date",
+  "end_date",
+  "forms_deadline",
+  "run_date",
+  "pay_date",
+  "bank_transmit_date",
+  "created_on"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "forms_deadline",
+   "fieldtype": "Date",
+   "label": "Forms / Changes Deadline"
+  },
+  {
+   "columns": 2,
+   "fieldname": "run_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Pay Run Date",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "pay_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Pay Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_transmit_date",
+   "fieldtype": "Date",
+   "label": "Transmit to Bank By"
+  },
+  {
+   "columns": 2,
+   "fieldname": "created_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Payroll Created On",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-27 01:11:28.099785",
+ "modified_by": "Administrator",
+ "module": "Canada Compliance",
+ "name": "Canada Pay Period",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

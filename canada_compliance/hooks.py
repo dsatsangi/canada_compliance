@@ -21,6 +21,11 @@ before_uninstall = "canada_compliance.setup.install.before_uninstall"
 
 jinja = {"methods": ["canada_compliance.payroll.pay_stub.get_pay_stub"]}
 
+# draft Payroll Entries on the pay run dates of each Canada Pay Calendar
+scheduler_events = {
+	"daily": ["canada_compliance.payroll.pay_calendar.create_due_payroll_entries"],
+}
+
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
 # 	{
