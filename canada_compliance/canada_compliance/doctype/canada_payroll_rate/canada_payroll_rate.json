@@ -1,0 +1,286 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:{jurisdiction}-{effective_from}",
+ "creation": "2026-11-27 00:38:21.618939",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "jurisdiction",
+  "column_1",
+  "effective_from",
+  "tax_section",
+  "brackets",
+  "basic_personal_amount",
+  "federal_section",
+  "bpa_minimum",
+  "bpa_reduction_start",
+  "bpa_reduction_end",
+  "employment_amount",
+  "cpp_section",
+  "ympe",
+  "yampe",
+  "cpp_basic_exemption",
+  "cpp_rate",
+  "cpp_base_rate",
+  "column_2",
+  "cpp_max",
+  "cpp_base_max",
+  "cpp2_rate",
+  "cpp2_max",
+  "ei_section",
+  "ei_rate",
+  "ei_max",
+  "column_3",
+  "ei_employer_multiplier",
+  "provincial_section",
+  "surtax_threshold_1",
+  "surtax_rate_1",
+  "surtax_threshold_2",
+  "surtax_rate_2",
+  "tax_reduction_amount",
+  "health_premium"
+ ],
+ "fields": [
+  {
+   "fieldname": "jurisdiction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Jurisdiction",
+   "options": "Federal\nOntario",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Applies to payment dates from this day to the end of the same year",
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tax_section",
+   "fieldtype": "Section Break",
+   "label": "Income Tax"
+  },
+  {
+   "fieldname": "brackets",
+   "fieldtype": "Table",
+   "label": "Tax Brackets",
+   "options": "Canada Tax Bracket",
+   "reqd": 1
+  },
+  {
+   "fieldname": "basic_personal_amount",
+   "fieldtype": "Float",
+   "label": "Basic Personal Amount",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.jurisdiction=='Federal'",
+   "fieldname": "federal_section",
+   "fieldtype": "Section Break",
+   "label": "Federal Amounts"
+  },
+  {
+   "fieldname": "bpa_minimum",
+   "fieldtype": "Float",
+   "label": "BPA Minimum"
+  },
+  {
+   "fieldname": "bpa_reduction_start",
+   "fieldtype": "Float",
+   "label": "BPA Reduction Starts At"
+  },
+  {
+   "fieldname": "bpa_reduction_end",
+   "fieldtype": "Float",
+   "label": "BPA Reduction Ends At"
+  },
+  {
+   "fieldname": "employment_amount",
+   "fieldtype": "Float",
+   "label": "Canada Employment Amount"
+  },
+  {
+   "depends_on": "eval:doc.jurisdiction=='Federal'",
+   "fieldname": "cpp_section",
+   "fieldtype": "Section Break",
+   "label": "Canada Pension Plan"
+  },
+  {
+   "fieldname": "ympe",
+   "fieldtype": "Float",
+   "label": "YMPE"
+  },
+  {
+   "fieldname": "yampe",
+   "fieldtype": "Float",
+   "label": "YAMPE"
+  },
+  {
+   "fieldname": "cpp_basic_exemption",
+   "fieldtype": "Float",
+   "label": "CPP Basic Exemption"
+  },
+  {
+   "fieldname": "cpp_rate",
+   "fieldtype": "Float",
+   "label": "CPP Total Rate %"
+  },
+  {
+   "fieldname": "cpp_base_rate",
+   "fieldtype": "Float",
+   "label": "CPP Base Rate %"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cpp_max",
+   "fieldtype": "Float",
+   "label": "CPP Maximum Contribution"
+  },
+  {
+   "fieldname": "cpp_base_max",
+   "fieldtype": "Float",
+   "label": "CPP Maximum Base Contribution"
+  },
+  {
+   "fieldname": "cpp2_rate",
+   "fieldtype": "Float",
+   "label": "CPP2 Rate %"
+  },
+  {
+   "fieldname": "cpp2_max",
+   "fieldtype": "Float",
+   "label": "CPP2 Maximum Contribution"
+  },
+  {
+   "depends_on": "eval:doc.jurisdiction=='Federal'",
+   "fieldname": "ei_section",
+   "fieldtype": "Section Break",
+   "label": "Employment Insurance"
+  },
+  {
+   "fieldname": "ei_rate",
+   "fieldtype": "Float",
+   "label": "EI Employee Rate %"
+  },
+  {
+   "fieldname": "ei_max",
+   "fieldtype": "Float",
+   "label": "EI Maximum Premium"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ei_employer_multiplier",
+   "fieldtype": "Float",
+   "label": "EI Employer Multiplier"
+  },
+  {
+   "depends_on": "eval:doc.jurisdiction!='Federal'",
+   "fieldname": "provincial_section",
+   "fieldtype": "Section Break",
+   "label": "Ontario"
+  },
+  {
+   "fieldname": "surtax_threshold_1",
+   "fieldtype": "Float",
+   "label": "Surtax Threshold 1"
+  },
+  {
+   "fieldname": "surtax_rate_1",
+   "fieldtype": "Float",
+   "label": "Surtax Rate 1 %"
+  },
+  {
+   "fieldname": "surtax_threshold_2",
+   "fieldtype": "Float",
+   "label": "Surtax Threshold 2"
+  },
+  {
+   "fieldname": "surtax_rate_2",
+   "fieldtype": "Float",
+   "label": "Surtax Rate 2 %"
+  },
+  {
+   "fieldname": "tax_reduction_amount",
+   "fieldtype": "Float",
+   "label": "Tax Reduction Amount"
+  },
+  {
+   "fieldname": "health_premium",
+   "fieldtype": "Table",
+   "label": "Health Premium Bands",
+   "options": "Canada Health Premium Band"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-27 00:38:21.618939",
+ "modified_by": "Administrator",
+ "module": "Canada Compliance",
+ "name": "Canada Payroll Rate",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "effective_from",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
